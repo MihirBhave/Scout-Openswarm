@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PITCH.ANALYZER // v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+
+<div class="crt-overlay"></div>
+<div class="scanline"></div>
+
+<div class="wrap">
+
+  <header class="titlebar">
+    <div class="title-glitch" data-text="PITCH.ANALYZER">PITCH.ANALYZER</div>
+    <div class="subtitle">// AI PITCH DECK TEARDOWN — GEMINI CORE</div>
+  </header>
+
+  <main class="terminal">
+
+    <section class="panel" id="briefing-panel">
+      <div class="panel-label">[ 00 ] BRIEFING // WHY THIS TOOL EXISTS</div>
+      <p class="briefing-text">
+        Raising from VCs is fundamentally a sales process. Founders chase warm intros over cold
+        emails, build a target list of investors who actually fit their stage and sector, and
+        distill everything into a tight 10-15 slide deck with a clear "why now, why us" story.
+        A first 30-45 min meeting tests the idea <em>and</em> the founder's clarity of thought.
+        Real interest triggers diligence — data room, customer calls, more partners — and savvy
+        founders run several VCs in parallel to create urgency and speed up term sheets, which
+        then get negotiated on valuation, board seats, and liquidation preferences. Rejection is
+        the default outcome, momentum compounds interest, and founders are quietly vetting the
+        VC back the whole time.
+      </p>
+      <div class="hint">This tool stands in for that first read — upload or paste a deck and get an instant, blunt VC-style teardown before you're in the room.</div>
+    </section>
+
+    <section class="panel" id="key-panel">
+      <div class="panel-label">[ 01 ] AUTH KEY</div>
+      <div class="row">
+        <input type="password" id="apiKey" placeholder="PASTE GEMINI API KEY" autocomplete="off" spellcheck="false" />
+        <button id="toggleKey" class="ghost-btn" type="button" title="Show/hide key">◉</button>
+      </div>
+      <div class="hint">Key stays in this browser tab only. Never sent anywhere but Google.</div>
+    </section>
+
+    <section class="panel" id="pitch-panel">
+      <div class="panel-label">[ 02 ] PITCH INPUT</div>
+      <textarea id="pitchInput" rows="9" placeholder="PASTE YOUR PITCH TEXT HERE — PROBLEM, SOLUTION, MARKET, TEAM, ASK..." spellcheck="false"></textarea>
+      <div class="upload-row">
+        <label for="fileInput" class="file-btn">⇪ UPLOAD DECK (.PDF / .PPTX)</label>
+        <input type="file" id="fileInput" accept=".pdf,.pptx" hidden />
+        <span id="fileName" class="file-name">NO FILE LOADED</span>
+      </div>
+      <div class="hint">Uploaded text is appended below anything already typed above.</div>
+    </section>
+
+    <section class="panel action-row">
+      <button id="runBtn" class="run-btn" type="button">
+        <span class="run-label">RUN ANALYSIS</span>
+        <span class="run-arrow">&gt;&gt;</span>
+      </button>
+      <div id="status" class="status">STANDBY</div>
+    </section>
+
+    <section class="panel" id="output-panel">
+      <div class="panel-label">[ 03 ] REPORT OUTPUT</div>
+
+      <div id="riskGauge" class="risk-gauge hidden">
+        <div class="risk-gauge-top">
+          <span class="risk-gauge-label">RISK SCORE</span>
+          <span id="riskScoreValue" class="risk-gauge-value">--/100</span>
+        </div>
+        <div class="risk-gauge-track">
+          <div id="riskGaugeFill" class="risk-gauge-fill"></div>
+        </div>
+      </div>
+
+      <pre id="output" class="output"><span class="dim">// Awaiting analysis. Report will print here.</span></pre>
+    </section>
+
+  </main>
+
+  <footer class="footbar">
+    <span>MODEL: gemini-2.5-flash</span>
+    <span class="sep">|</span>
+    <span>ACCEPTS: PDF / PPTX / TEXT</span>
+    <span class="sep">|</span>
+    <span>LOCALHOST:3001</span>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

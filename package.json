@@ -1,0 +1,12 @@
+{
+  "name": "pitch-analyzer",
+  "version": "1.0.0",
+  "description": "Cyberpunk terminal that turns a pitch into an AI-generated report using the Gemini API.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
